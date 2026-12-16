@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteRoute | Food Delivered Better</title>
+  <meta name="description" content="Discover restaurants, explore delicious food and order online with BiteRoute.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="#">
+    <span class="brand-icon">B</span>
+    <span>Bite<span class="orange">Route</span></span>
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#restaurants">Restaurants</a>
+    <a href="#why-us">Why BiteRoute</a>
+  </nav>
+
+  <button class="cart-button" onclick="toggleCart()">
+    🛒 My Cart <span id="cart-count">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
+      <h1>Cravings don't<br>wait. <span class="orange">Neither do we.</span></h1>
+      <p>Discover amazing local restaurants and get your
+         favourite meals delivered right to your doorstep.</p>
+      <a href="#restaurants" class="primary-btn">Explore Food <span>→</span></a>
+      <div class="hero-stats">
+        <div><strong>Fresh</strong><small>Every order</small></div>
+        <div><strong>Fast</strong><small>Delivery experience</small></div>
+        <div><strong>Local</strong><small>Restaurant partners</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="food-circle">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800"
+             alt="Delicious pizza">
+      </div>
+      <div class="floating-card">🔥 Made with love</div>
+      <div class="floating-tag">Deliciousness delivered!</div>
+    </div>
+  </section>
+
+  <section class="categories" id="restaurants">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EXPLORE YOUR CRAVINGS</span>
+        <h2>What are you in the mood for?</h2>
+      </div>
+    </div>
+    <div class="category-list">
+      <button class="category active" onclick="filterCategory('All', this)">🍽️ All</button>
+      <button class="category" onclick="filterCategory('Pizza', this)">🍕 Pizza</button>
+      <button class="category" onclick="filterCategory('Burger', this)">🍔 Burgers</button>
+      <button class="category" onclick="filterCategory('Biryani', this)">🍛 Biryani</button>
+      <button class="category" onclick="filterCategory('Dessert', this)">🍰 Desserts</button>
+      <button class="category" onclick="filterCategory('Drinks', this)">🥤 Drinks</button>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="menu-heading">
+      <div>
+        <span class="eyebrow">HANDPICKED FOR YOU</span>
+        <h2>Popular near you</h2>
+      </div>
+      <input type="search" id="search" placeholder="Search delicious food..."
+             oninput="searchFood()">
+    </div>
+    <div id="food-list" class="food-grid">
+      <p>Loading delicious food...</p>
+    </div>
+  </section>
+
+  <section class="why-us" id="why-us">
+    <span class="eyebrow">THE BITEROUTE PROMISE</span>
+    <h2>More than just a food delivery app.</h2>
+    <div class="promise-grid">
+      <article><span>🥬</span><h3>Fresh Choices</h3><p>Discover delicious meals from our curated menu.</p></article>
+      <article><span>🚀</span><h3>Easy Ordering</h3><p>A smooth and simple ordering experience.</p></article>
+      <article><span>❤️</span><h3>Made for You</h3><p>Your favourite meals, just a few clicks away.</p></article>
+    </div>
+  </section>
+</main>
+
+<aside id="cart-panel" class="cart-panel">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-footer">
+    <h3>Total: <span id="cart-total">₹0</span></h3>
+    <button class="primary-btn checkout-btn" onclick="placeOrder()">Place Order →</button>
+    <p id="order-message"></p>
+  </div>
+</aside>
+
+<div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-icon">B</span>Bite<span class="orange">Route</span></a>
+  <p>Good food brings people together. © 2026 BiteRoute.</p>
+  <p>Built with passion | DevOps Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
