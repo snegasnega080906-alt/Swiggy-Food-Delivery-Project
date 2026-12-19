@@ -1,0 +1,82 @@
+pipeline {
+    agent any
+
+    environment {
+        DOCKERHUB_USERNAME = 'snega09'
+        BACKEND_IMAGE = 'snega09/food-delivery-backend'
+        FRONTEND_IMAGE = 'snega09/food-delivery-frontend'
+        KUBECONFIG = '/var/lib/jenkins/.kube/config'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Images') {
+            steps {
+                sh '''
+                    export PATH=$PATH:/snap/bin
+                    docker build -t $BACKEND_IMAGE:$BUILD_NUMBER \
+                        -t $BACKEND_IMAGE:latest ./Backend
+
+                    docker build -t $FRONTEND_IMAGE:$BUILD_NUMBER \
+                        -t $FRONTEND_IMAGE:latest ./Frontend
+                '''
+            }
+        }
+
+        stage('Push to DockerHub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                        echo "$DOCKER_PASS" | docker login \
+                            -u "$DOCKER_USER" --password-stdin
+
+                        docker push $BACKEND_IMAGE:$BUILD_NUMBER
+                        docker push $BACKEND_IMAGE:latest
+
+                        docker push $FRONTEND_IMAGE:$BUILD_NUMBER
+                        docker push $FRONTEND_IMAGE:latest
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    export PATH=$PATH:/snap/bin
+
+                    kubectl apply -f K8s/
+
+                    kubectl set image deployment/backend-deployment \
+                        backend-container=$BACKEND_IMAGE:$BUILD_NUMBER
+
+                    kubectl set image deployment/frontend-deployment \
+                        frontend-container=$FRONTEND_IMAGE:$BUILD_NUMBER
+
+                    kubectl rollout status deployment/backend-deployment
+                    kubectl rollout status deployment/frontend-deployment
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Food Delivery CI/CD Pipeline Successful!'
+        }
+        failure {
+            echo 'Pipeline Failed. Check Console Output.'
+        }
+    }
+}
