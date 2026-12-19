@@ -16,4 +16,4 @@ spec:
         - name: backend-container
           image: snega09/food-delivery-backend
           ports:
-            - containerPort: 3000:3000
+            - containerPort: 3000
