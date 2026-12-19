@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  replicas: 3
+  selector: 
+    matchLables:
+      app: backend
+  template:
+    metadata:
+      lables:
+        app: backend
+    spec:
+      containers:
+        - name: backend-container
+          image: snega09/food-delivery-backend
+          ports:
+            - containerPort: 3000:3000
