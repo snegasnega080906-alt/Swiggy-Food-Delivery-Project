@@ -5,11 +5,11 @@ metadata:
 spec:
   replicas: 3
   selector: 
-    matchLables:
+    matchLabels:
       app: backend
   template:
     metadata:
-      lables:
+      labels:
         app: backend
     spec:
       containers:
