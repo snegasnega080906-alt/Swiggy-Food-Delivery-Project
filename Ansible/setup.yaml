@@ -1,0 +1,25 @@
+---
+- name: Swiggy DevOps Server Configuration
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - curl
+        state: present
+        update_cache: yes
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Ensure Jenkins service is running
+      service:
+        name: jenkins
+        state: started
+        enabled: yes
